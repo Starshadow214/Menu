@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dvsaag5m1hoa8"]
+
+[node name="Startup_Process" type="Node2D"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
