@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://evcfehwuc358"]
+
+[ext_resource type="Texture2D" uid="uid://jgo4xblheoh7" path="res://Resources/Textures/NPC/Cow/Cow.png" id="1_fh1wu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fh1wu"]
+size = Vector2(20, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8x05s"]
+size = Vector2(20, 14)
+
+[node name="enemy_body_2d" type="RigidBody2D" groups=["Enemy"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_fh1wu")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
+
+[node name="EnemyHurtbox" type="Area2D" parent="."]
+scale = Vector2(4, 4)
+collision_layer = 32
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox"]
+shape = SubResource("RectangleShape2D_8x05s")
+
+[node name="AnimatedSprite2D" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = ExtResource("1_fh1wu")
+hframes = 6
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D"]

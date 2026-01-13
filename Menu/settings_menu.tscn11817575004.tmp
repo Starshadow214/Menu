@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvkqjlxrl5rds"]
+
+[ext_resource type="Theme" uid="uid://dhyosi8lex7fh" path="res://Resources/Themes/settings.tres" id="1_lse8c"]
+[ext_resource type="Script" uid="uid://bw5fhnuw0ykwm" path="res://Resources/Menu/settings_menu.gd" id="2_lse8c"]
+
+[node name="SettingsMenu" type="TabContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_lse8c")
+theme_override_colors/font_selected_color = Color(0.92941177, 0.6745098, 0.32156864, 1)
+theme_override_colors/font_hovered_color = Color(1, 1, 1, 1)
+theme_override_constants/tab_separation = 8
+current_tab = 0
+script = ExtResource("2_lse8c")
+
+[node name="Graphics" type="TabBar" parent="."]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Audio" type="TabBar" parent="."]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Controls" type="TabBar" parent="."]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="BackgroundCanvasLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="ColorRect" type="ColorRect" parent="BackgroundCanvasLayer" groups=["Menu"]]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="UniversalButtonCanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BackButton" type="Button" parent="UniversalButtonCanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -150.0
+offset_right = -114.0
+offset_bottom = -105.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("1_lse8c")
+theme_override_colors/font_focus_color = Color(0.92941177, 0.6745098, 0.32156864, 1)
+theme_override_colors/font_pressed_color = Color(0.98039216, 0.8156863, 0.6117647, 1)
+theme_override_colors/font_hover_color = Color(0.92941177, 0.6745098, 0.32156864, 1)
+text = "Back"

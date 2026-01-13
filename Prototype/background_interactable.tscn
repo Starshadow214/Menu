@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://ckt8qv885v21q"]
+
+[ext_resource type="Script" uid="uid://bs72c3fe3bg0" path="res://Prototype/background_interactable.gd" id="1_6omjr"]
+[ext_resource type="Shader" uid="uid://bkpl0mdhgjg18" path="res://Resources/Shaders/outline.gdshader" id="2_6omjr"]
+[ext_resource type="Texture2D" uid="uid://brfu225dxyegx" path="res://icon.svg" id="2_srg1t"]
+[ext_resource type="PackedScene" uid="uid://oevfi0yfxwjx" path="res://Resources/Interact Components/interactable.tscn" id="3_yuw65"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6omjr"]
+shader = ExtResource("2_6omjr")
+shader_parameter/active = false
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxqpr"]
+size = Vector2(64.5, 63.875)
+
+[node name="BackgroundInteractable" type="StaticBody2D" groups=["Entrance"]]
+scale = Vector2(4, 4)
+collision_layer = 1024
+collision_mask = 0
+script = ExtResource("1_6omjr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_6omjr")
+position = Vector2(0.5, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_srg1t")
+
+[node name="Interactable" parent="." instance=ExtResource("3_yuw65")]
+interact_name = "'E' to Enter"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0.5, 1.0625)
+shape = SubResource("RectangleShape2D_nxqpr")
+
+[connection signal="area_entered" from="Interactable" to="." method="_on_interactable_area_entered"]
+[connection signal="area_exited" from="Interactable" to="." method="_on_interactable_area_exited"]

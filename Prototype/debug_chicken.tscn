@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://lq7tf1pecu4m"]
+
+[ext_resource type="Script" uid="uid://b37ebymrns0bv" path="res://Prototype/static_body_2d.gd" id="1_m1xyd"]
+[ext_resource type="Shader" uid="uid://bkpl0mdhgjg18" path="res://Resources/Shaders/outline.gdshader" id="2_ha3bi"]
+[ext_resource type="Texture2D" uid="uid://h4jhgau1lo1g" path="res://Resources/Textures/NPC/Chicken/Chicken.png" id="3_srfrw"]
+[ext_resource type="PackedScene" uid="uid://oevfi0yfxwjx" path="res://Resources/Interact Components/interactable.tscn" id="4_c5f3u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rgkc8"]
+shader = ExtResource("2_ha3bi")
+shader_parameter/active = false
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 1.0000000475
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/number_of_images = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xg4j1"]
+size = Vector2(8, 11)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_07p64"]
+radius = 5.755432
+
+[node name="DebugChicken" type="StaticBody2D" groups=["Entrance"]]
+scale = Vector2(4, 4)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_m1xyd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_rgkc8")
+texture = ExtResource("3_srfrw")
+hframes = 6
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_xg4j1")
+
+[node name="Interactable" parent="." instance=ExtResource("4_c5f3u")]
+interact_name = "Debug Chicken"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("CircleShape2D_07p64")
+
+[connection signal="area_entered" from="Interactable" to="." method="_on_interactable_area_entered"]
+[connection signal="area_exited" from="Interactable" to="." method="_on_interactable_area_exited"]

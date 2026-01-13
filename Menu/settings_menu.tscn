@@ -1,0 +1,248 @@
+[gd_scene load_steps=6 format=3 uid="uid://bvkqjlxrl5rds"]
+
+[ext_resource type="Theme" uid="uid://dhyosi8lex7fh" path="res://Resources/Themes/settings.tres" id="1_lse8c"]
+[ext_resource type="Script" uid="uid://bw5fhnuw0ykwm" path="res://Resources/Menu/settings_menu.gd" id="2_lse8c"]
+[ext_resource type="FontFile" uid="uid://cqhnsb81m6y58" path="res://Resources/Fonts/Kalam.otf" id="3_rbe2n"]
+
+[sub_resource type="DPITexture" id="DPITexture_rbe2n"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".75\" rx=\"2.333\"/><path fill=\"#1a1a1a\" d=\"m11.5 3.75-5.6 5.6-1.7-1.7-1.5 1.5 3.2 3.2 7.1-7.1z\"/></svg>
+"
+base_scale = 2.5
+
+[sub_resource type="DPITexture" id="DPITexture_rkv73"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" fill-opacity=\".5\" rx=\"2.333\"/></svg>
+"
+base_scale = 2.5
+
+[node name="SettingsMenu" type="TabContainer" groups=["Menu"]]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = -50.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_lse8c")
+theme_override_colors/font_selected_color = Color(0.92941177, 0.6745098, 0.32156864, 1)
+theme_override_colors/font_hovered_color = Color(1, 1, 1, 1)
+theme_override_constants/tab_separation = 8
+current_tab = 0
+script = ExtResource("2_lse8c")
+
+[node name="Graphics" type="TabBar" parent="."]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Graphics"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -382.5
+offset_top = -22.5
+offset_right = 382.5
+offset_bottom = 71.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WindowModeContainer" type="HBoxContainer" parent="Graphics/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Graphics/VBoxContainer/WindowModeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Window Mode"
+
+[node name="MenuButton" type="MenuButton" parent="Graphics/VBoxContainer/WindowModeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_rbe2n")
+text = "Windowed"
+flat = false
+item_count = 3
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+popup/item_1/text = "Borderless Fullscreen"
+popup/item_1/id = 1
+popup/item_2/text = "Fullscreen"
+popup/item_2/id = 2
+
+[node name="ResolutionContainer" type="HBoxContainer" parent="Graphics/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Graphics/VBoxContainer/ResolutionContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Resolution"
+
+[node name="MenuButton" type="MenuButton" parent="Graphics/VBoxContainer/ResolutionContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_rbe2n")
+text = "1920x1080"
+flat = false
+autowrap_trim_flags = 0
+item_count = 2
+popup/item_0/text = "example"
+popup/item_0/id = 0
+popup/item_1/text = "example2"
+popup/item_1/id = 1
+
+[node name="FPSContainer" type="HBoxContainer" parent="Graphics/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Graphics/VBoxContainer/FPSContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FPS Limit"
+
+[node name="LineEdit" type="LineEdit" parent="Graphics/VBoxContainer/FPSContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_rbe2n")
+text = "60"
+alignment = 1
+
+[node name="VsyncContainer" type="HBoxContainer" parent="Graphics/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Graphics/VBoxContainer/VsyncContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "V-Sync"
+
+[node name="CheckButton" type="CheckBox" parent="Graphics/VBoxContainer/VsyncContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_icons/checked = SubResource("DPITexture_rbe2n")
+theme_override_icons/unchecked = SubResource("DPITexture_rkv73")
+flat = true
+icon_alignment = 2
+expand_icon = true
+
+[node name="Audio" type="TabBar" parent="."]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Audio"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -18.5
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GlobalVolContainer" type="HBoxContainer" parent="Audio/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Audio/VBoxContainer/GlobalVolContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Global Volume"
+
+[node name="HSlider" type="HSlider" parent="Audio/VBoxContainer/GlobalVolContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tick_count = 11
+ticks_on_borders = true
+
+[node name="MusicVolContainer" type="HBoxContainer" parent="Audio/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Audio/VBoxContainer/MusicVolContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music Volume"
+
+[node name="HSlider" type="HSlider" parent="Audio/VBoxContainer/MusicVolContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tick_count = 11
+ticks_on_borders = true
+
+[node name="SFXVolContainer" type="HBoxContainer" parent="Audio/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Audio/VBoxContainer/SFXVolContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SFX Volume"
+
+[node name="HSlider" type="HSlider" parent="Audio/VBoxContainer/SFXVolContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tick_count = 11
+ticks_on_borders = true
+
+[node name="Controls" type="TabBar" parent="."]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="BackgroundCanvasLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="ColorRect" type="ColorRect" parent="BackgroundCanvasLayer" groups=["Menu"]]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="UniversalButtonCanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BackButton" type="Button" parent="UniversalButtonCanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -150.0
+offset_right = -114.0
+offset_bottom = -105.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("1_lse8c")
+theme_override_colors/font_focus_color = Color(0.92941177, 0.6745098, 0.32156864, 1)
+theme_override_colors/font_pressed_color = Color(0.98039216, 0.8156863, 0.6117647, 1)
+theme_override_colors/font_hover_color = Color(0.92941177, 0.6745098, 0.32156864, 1)
+theme_override_font_sizes/font_size = 48
+text = "Back"
+flat = true
+
+[connection signal="pressed" from="UniversalButtonCanvasLayer/BackButton" to="." method="_on_back_button_pressed"]
